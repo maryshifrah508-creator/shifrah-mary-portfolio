@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHIFRAH MARY - Software Engineer Portfolio</title>
+    <!-- Load Tailwind CSS for modern, responsive utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom Variables for Dark Theme and Accent Color (Blood Red) */
+        :root {
+            --color-dark: #0a0a0a;
+            --color-surface: #1a1a1a;
+            --color-accent: #B71C1C; /* Blood Red */
+            --color-text: #f0f0f0;
+            --color-subtle: #9ca3af;
+            --shadow-red: 0 0 15px rgba(183, 28, 28, 0.7);
+            --transition-speed: 0.3s;
+        }
+
+        /* Base Body Styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-dark);
+            color: var(--color-text);
+            scroll-behavior: smooth;
+        }
+
+        /* Fixed Navigation Bar (Dark Header) */
+        .navbar-shadow {
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+            z-index: 1000;
+        }
+        
+        .nav-link {
+            transition: all var(--transition-speed);
+            position: relative;
+        }
+        .nav-link:hover {
+            color: var(--color-accent) !important;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -5px;
+            width: 0;
+            height: 2px;
+            background: var(--color-accent);
+            transition: width var(--transition-speed), left var(--transition-speed);
+        }
+        .nav-link:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        /* Hero Section (Introduction) with Batman Background */
+        #overview {
+            /* Using the user-provided Pinterst image link */
+            background-image: url('https://i.pinimg.com/1200x/75/d2/4f/75d24f9041eb8b3bafc0e248c6fad869.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Parallax effect */
+            position: relative;
+            isolation: isolate; 
+            color: white; 
+        }
+
+        /* Overlay to darken the background image and improve text readability */
+        #overview::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8); /* Darker overlay for text visibility against complex image */
+            z-index: -1; 
+        }
+
+        /* Custom Heading Style */
+        .accent-heading {
+            color: var(--color-accent);
+            text-shadow: 0 0 12px rgba(183, 28, 28, 1); /* Stronger shadow for readability */
+        }
+
+        /* Button Styling (Animated) */
+        .btn-primary {
+            background-color: var(--color-accent);
+            color: var(--color-dark);
+            box-shadow: 0 5px 15px rgba(183, 28, 28, 0.5);
+            transition: all var(--transition-speed);
+        }
+        .btn-primary:hover {
+            background-color: #d13030;
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(183, 28, 28, 0.9);
+        }
+
+        /* Section Cards Styling */
+        .card {
+            background-color: var(--color-surface);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            border-left: 3px solid var(--color-accent);
+            transition: transform 0.3s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-left-color: #d13030;
+        }
+        .project-card:hover {
+            cursor: pointer; /* Indicate it's clickable */
+        }
+
+        /* Skill Pills */
+        .skill-pill {
+            background-color: #2d2d2d;
+            border: 1px solid var(--color-accent);
+            color: var(--color-accent);
+            transition: all var(--transition-speed);
+        }
+        .skill-pill:hover {
+            background-color: var(--color-accent);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 0 10px rgba(183, 28, 28, 0.5);
+        }
+
+        /* Keyframe Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Modal Backdrop */
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.85);
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed Navigation Bar -->
+    <nav class="fixed top-0 left-0 w-full bg-black/90 p-4 navbar-shadow">
+        <div class="max-w-7xl mx-auto flex justify-center space-x-8 text-lg font-semibold">
+            <a href="#overview" class="nav-link text-white hover:text-red-600">Overview</a>
+            <a href="#education" class="nav-link text-white hover:text-red-600">Education & Experience</a>
+            <a href="#projects" class="nav-link text-white hover:text-red-600">Projects</a>
+            <a href="#skills" class="nav-link text-white hover:text-red-600">Skills</a>
+            <a href="#contact" class="nav-link text-white hover:text-red-600">Contact</a>
+        </div>
+    </nav>
+
+    <main class="pt-20">
+        <!-- 1. OVERVIEW / HOME SECTION (Your "About Us" with Batman Background) -->
+        <section id="overview" class="py-20 px-4 flex flex-col items-center text-center rounded-b-xl">
+            
+            <h1 class="text-5xl font-extrabold mb-2 uppercase accent-heading animate-[fadeIn_1.5s_ease-out]">
+                SHIFRAH MARY
+            </h1>
+            <p class="text-2xl font-light text-gray-200 mb-8 animate-[fadeIn_2s_ease-out]">
+                Software Engineer in Training | Digital Architect
+            </p>
+
+            <div class="max-w-3xl text-lg text-gray-100 mb-10 text-left p-6 bg-gray-900/70 rounded-lg shadow-inner border border-red-700/50">
+                <p>
+                    Ambitious and disciplined BSCS undergraduate at Kinnaird Women University, aspiring to become a skilled Software Engineer. Passionate about programming, problem-solving, and building innovative solutions through creativity and technology.
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6">
+                <a href="#projects" class="btn-primary px-8 py-3 text-lg font-bold rounded-lg uppercase">
+                    View Key Projects
+                </a>
+                <a href="#contact" class="px-8 py-3 text-lg font-bold rounded-lg border-2 border-red-700 text-red-500 hover:bg-red-700 hover:text-white transition duration-300">
+                    Get in Contact
+                </a>
+            </div>
+        </section>
+
+        <!-- Main Content Area -->
+        <div class="max-w-7xl mx-auto p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Column 1 & 2: Education, Experience & Projects (Takes up 2/3 width on desktop) -->
+            <div class="lg:col-span-2 space-y-8">
+
+                <!-- 2. EDUCATION & EXPERIENCE SECTION -->
+                <section id="education" class="card p-8">
+                    <h2 class="text-3xl font-bold mb-6 border-b pb-2 accent-heading uppercase tracking-wider">
+                        🎓 Education & Experience
+                    </h2>
+
+                    <!-- Education -->
+                    <h3 class="text-xl font-semibold mb-3 text-red-400">Education</h3>
+                    <div class="space-y-4 mb-6">
+                        <div class="p-4 rounded-md bg-gray-800/70 border border-red-700/50">
+                            <p class="font-bold">Kinnaird Women University, Lahore</p>
+                            <p class="text-sm text-gray-400">BS Computer Science (BSCS) | 2025 - 2029 (Expected)</p>
+                        </div>
+                        <div class="p-4 rounded-md bg-gray-800/70 border border-red-700/50">
+                            <p class="font-bold">Govt. Girls Degree College, Sukkur</p>
+                            <p class="text-sm text-gray-400">Intermediate in Pre-Medical | 2024 - 2025</p>
+                        </div>
+                        <div class="p-4 rounded-md bg-gray-800/70 border border-red-700/50">
+                            <p class="font-bold">Saint Mary's High School, Sukkur</p>
+                            <p class="text-sm text-gray-400">Matriculation in Science | 2021 - 2023</p>
+                        </div>
+                    </div>
+
+                    <!-- Experience -->
+                    <h3 class="text-xl font-semibold mb-3 text-red-400">Experience</h3>
+                    <article class="p-4 rounded-md bg-gray-800/70 border border-red-700/50">
+                        <p class="text-lg font-bold">Freelancer - Fiverr & Upwork</p>
+                        <p class="text-sm text-gray-400 italic mb-2">Remote | 2023 - 2024</p>
+                        <ul class="list-none space-y-1 text-gray-300 pl-4">
+                            <li class="relative before:content-['•'] before:absolute before:left-[-1.5rem] before:text-red-500">Delivered academic formatting, document editing, and small projects under strict deadlines.</li>
+                            <li class="relative before:content-['•'] before:absolute before:left-[-1.5rem] before:text-red-500">Learned client handling, deadline management, and online professionalism.</li>
+                        </ul>
+                    </article>
+                </section>
+
+                <!-- 3. PROJECTS SECTION (Your "Project" content) -->
+                <section id="projects" class="card p-8">
+                    <h2 class="text-3xl font-bold mb-6 border-b pb-2 accent-heading uppercase tracking-wider">
+                        🚀 Projects & Assignments
+                    </h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        
+                        <!-- Project Card 1: NOW CLICKABLE -->
+                        <article class="p-6 bg-gray-900 rounded-lg shadow-lg hover:shadow-red transition duration-300 hover:scale-[1.03] project-card"
+                            onclick="openProjectModal('ai-game')">
+                            <h3 class="text-xl font-bold text-red-400 mb-2">AI Competition Visual Game Idea</h3>
+                            <p class="text-sm text-gray-300 mb-3">Post-Corona, 2023</p>
+                            <p class="text-gray-400">Developed a visual game concept for an International AI Competition focused on assisting COVID-19 patients. (Click for details)</p>
+                            <p class="mt-3 text-sm font-semibold text-red-500">Outcome: Learned creative application of technology in addressing real-world problems.</p>
+                        </article>
+
+                        <!-- Project Card 2: NOW CLICKABLE -->
+                        <article class="p-6 bg-gray-900 rounded-lg shadow-lg hover:shadow-red transition duration-300 hover:scale-[1.03] project-card"
+                            onclick="openProjectModal('freelance-delivery')">
+                            <h3 class="text-xl font-bold text-red-400 mb-2">Freelance Small Project Delivery</h3>
+                            <p class="text-sm text-gray-300 mb-3">2023 - 2024</p>
+                            <p class="text-gray-400">Successfully executed small academic and document editing projects on platforms like Fiverr and Upwork. (Click for details)</p>
+                            <p class="mt-3 text-sm font-semibold text-red-500">Outcome: Established strong client handling and deadline adherence.</p>
+                        </article>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Column 3: Skills & Contact (Takes up 1/3 width on desktop) -->
+            <div class="lg:col-span-1 space-y-8">
+
+                <!-- 4. SKILLS SECTION -->
+                <section id="skills" class="card p-8">
+                    <h2 class="text-3xl font-bold mb-6 border-b pb-2 accent-heading uppercase tracking-wider">
+                        💡 Core Competencies
+                    </h2>
+                    
+                    <h3 class="text-lg font-semibold mb-3 text-gray-300">Technical (Hard Skills)</h3>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="skill-pill px-3 py-1 text-sm rounded-full">C++ (basic)</span>
+                        <span class="skill-pill px-3 py-1 text-sm rounded-full">Python (beginner)</span>
+                        <span class="skill-pill px-3 py-1 text-sm rounded-full">MS Office</span>
+                        <span class="skill-pill px-3 py-1 text-sm rounded-full">Canva</span>
+                        <span class="skill-pill px-3 py-1 text-sm rounded-full">GitHub (basic)</span>
+                        <span class="skill-pill px-3 py-1 text-sm rounded-full">Logical Thinking</span>
+                        <span class="skill-pill px-3 py-1 text-sm rounded-full">C++ DSA (In Progress)</span>
+                    </div>
+
+                    <h3 class="text-lg font-semibold mb-3 text-gray-300">Soft Skills</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-pill px-3 py-1 text-sm rounded-full">Discipline & Time Management</span>
+                        <span class="skill-pill px-3 py-1 text-sm rounded-full">Team Collaboration</span>
+                        <span class="skill-pill px-3 py-1 text-sm rounded-full">Creative Problem-Solving</span>
+                        <span class="skill-pill px-3 py-1 text-sm rounded-full">Communication</span>
+                    </div>
+                </section>
+
+                <!-- 5. CONTACT SECTION -->
+                <section id="contact" class="card p-8">
+                    <h2 class="text-3xl font-bold mb-6 border-b pb-2 accent-heading uppercase tracking-wider">
+                        📧 Secure Line
+                    </h2>
+                    <address class="not-italic space-y-4 text-lg">
+                        <p><strong>Primary Email:</strong> <a href="mailto:maryshifrah508@gmail.com" class="text-red-400 hover:text-red-200">maryshifrah508@gmail.com</a></p>
+                        <p><strong>Mobile/Signal:</strong> <a href="tel:+923353897775" class="text-red-400 hover:text-red-200">+92 335 3897775</a></p>
+                        <p><strong>Location:</strong> Lahore, Punjab, Pakistan</p>
+                    </address>
+                </section>
+
+                <!-- 6. AWARDS & HONORS SECTION -->
+                <section id="awards" class="card p-8">
+                    <h2 class="text-3xl font-bold mb-6 border-b pb-2 accent-heading uppercase tracking-wider">
+                        🏆 Honors
+                    </h2>
+                    <ul class="list-none space-y-3 text-gray-300 pl-0">
+                        <li class="relative before:content-['★'] before:absolute before:left-[-1.5rem] before:text-red-500">
+                            Represented school in an International AI Competition (2021).
+                        </li>
+                        <li class="relative before:content-['★'] before:absolute before:left-[-1.5rem] before:text-red-500">
+                            Honored during British Council Visit; featured as a "heroine" in a published novel on school achievements.
+                        </li>
+                        <li class="relative before:content-['★'] before:absolute before:left-[-1.5rem] before:text-red-500">
+                            Academic Excellence Award - Intermediate Studies.
+                        </li>
+                    </ul>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black/90 text-center p-4 text-sm text-gray-500 mt-10">
+        <p>&copy; 2025 Shifrah Mary | All Information Secured and Confidential</p>
+    </footer>
+
+    <!-- PROJECT MODAL STRUCTURE -->
+    <div id="projectModal" class="fixed inset-0 hidden items-center justify-center modal-backdrop z-[2000] p-4">
+        <div class="bg-gray-800 rounded-lg shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto border-4 border-red-700/50 transform scale-95 transition-all duration-300">
+            <div class="p-6">
+                <div class="flex justify-between items-start border-b pb-3 border-gray-700">
+                    <h3 id="modalTitle" class="text-3xl font-bold accent-heading">Project Details</h3>
+                    <button onclick="closeProjectModal()" class="text-red-500 hover:text-red-300 text-3xl font-light leading-none transition-colors">
+                        &times;
+                    </button>
+                </div>
+                <div id="modalContent" class="py-4 text-gray-300 space-y-4">
+                    <!-- Project details will be injected here by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Data structure for project details
+        const projectData = {
+            'ai-game': {
+                title: "AI Competition Visual Game Idea",
+                date: "Post-Corona, 2023",
+                description: `
+                    <p>This project involved designing a concept for a visual game to be presented in an International AI Competition. The core idea was to create a simulation or educational tool focused on assisting COVID-19 patients, especially concerning rehabilitation and mental health during recovery.</p>
+                    <h4 class="text-xl font-bold text-red-400 mt-4 mb-2">Key Highlights:</h4>
+                    <ul class="list-disc list-inside space-y-1 ml-4 text-gray-300">
+                        <li>**Concept Development:** Focused on integrating basic AI/ML principles (like user progress tracking) into the game loop.</li>
+                        <li>**Problem-Solving:** The challenge was translating a real-world health crisis into a meaningful, digital concept.</li>
+                        <li>**Outcome:** This assignment was fundamental in learning the creative application of technology and showing how computer science can address immediate global problems.</li>
+                    </ul>
+                `,
+            },
+            'freelance-delivery': {
+                title: "Freelance Small Project Delivery",
+                date: "2023 - 2024 (Remote)",
+                description: `
+                    <p>As a beginner freelancer on platforms like Fiverr and Upwork, I took on smaller roles, primarily focusing on academic document formatting, transcription, editing, and data entry tasks.</p>
+                    <h4 class="text-xl font-bold text-red-400 mt-4 mb-2">Key Skills Developed:</h4>
+                    <ul class="list-disc list-inside space-y-1 ml-4 text-gray-300">
+                        <li>**Client Handling:** Successfully managed expectations, communicated progress updates, and delivered final products tailored to client specifications.</li>
+                        <li>**Deadline Management:** Operated under strict deadlines typical of freelance work, maintaining 100% on-time delivery.</li>
+                        <li>**Tool Proficiency:** Sharpened skills in MS Office Suite (Word, Excel) and advanced document preparation.</li>
+                        <li>**Professionalism:** Gained practical experience in online professionalism and self-management, which are crucial for remote work in software engineering.</li>
+                    </ul>
+                `,
+            }
+        };
+
+        // Function to open the modal
+        function openProjectModal(projectId) {
+            const data = projectData[projectId];
+            if (!data) return;
+
+            document.getElementById('modalTitle').innerText = data.title;
+            document.getElementById('modalContent').innerHTML = 
+                '<p class="text-sm text-gray-500">' + data.date + '</p>' + 
+                '<div class="h-px w-full bg-red-700/50 my-3"></div>' + 
+                data.description;
+            
+            const modal = document.getElementById('projectModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // Function to close the modal
+        function closeProjectModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        // Close modal when clicking outside of it
+        document.getElementById('projectModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeProjectModal();
+            }
+        });
+    </script>
+</body>
+</html>
